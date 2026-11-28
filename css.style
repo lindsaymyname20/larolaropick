@@ -1,0 +1,66 @@
+/* 4x3 responsive card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(72px, 115px));
+  gap: 14px;
+  justify-content: center;
+  max-width: 520px;
+  width: 100%;
+}
+
+/* Individual memory card */
+.memory-card {
+  aspect-ratio: 1 / 1;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.memory-card:hover:not(.revealed):not(.matched):not(.locked) {
+  transform: translateY(-3px);
+  background-color: #334155;
+  border-color: #64748b;
+}
+
+/* Face-up (currently selected) */
+.memory-card.revealed {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #2563eb;
+  transform: scale(1.02);
+}
+
+/* Permanently matched pair */
+.memory-card.matched {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #22c55e;
+  cursor: default;
+}
+
+/* Brief lock during mismatch delay or win state */
+.memory-card.locked {
+  cursor: not-allowed;
+}
+
+/* Responsive adjustment for narrow screens (3x4 feel on small phones) */
+@media (max-width: 480px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(76px, 100px));
+    gap: 10px;
+  }
+
+  .memory-card {
+    font-size: 1.6rem;
+  }
+}
