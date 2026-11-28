@@ -13,30 +13,30 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-light">
+<body class="game-body">
   <div class="container py-4">
     <!-- Header & Stats -->
     <div class="text-center mb-4">
-      <h1 class="fw-bold mb-1">Memory Matching Game</h1>
-      <p class="text-muted mb-3">
+      <h1 class="fw-bold game-title mb-1">Memory Matching Game</h1>
+      <p class="game-subtitle mb-3">
         Match all 6 pairs in as few attempts as possible!
       </p>
 
       <div class="row justify-content-center g-3 mb-3">
         <div class="col-auto">
-          <div class="card shadow-sm px-4 py-2">
-            <span class="small text-uppercase text-muted">Attempts</span>
-            <span id="attempts-count" class="fs-4 fw-bold text-primary">0</span>
+          <div class="stat-pill shadow px-4 py-2">
+            <span class="small text-uppercase fw-semibold d-block text-white-50">Attempts</span>
+            <span id="attempts-count" class="fs-4 fw-bold text-warning">0</span>
           </div>
         </div>
         <div class="col-auto">
-          <div class="card shadow-sm px-4 py-2">
-            <span class="small text-uppercase text-muted">Matched Pairs</span>
-            <span id="pairs-count" class="fs-4 fw-bold text-success">0 / 6</span>
+          <div class="stat-pill shadow px-4 py-2">
+            <span class="small text-uppercase fw-semibold d-block text-white-50">Matched Pairs</span>
+            <span id="pairs-count" class="fs-4 fw-bold text-info">0 / 6</span>
           </div>
         </div>
         <div class="col-auto d-flex align-items-center">
-          <button id="restart-btn" type="button" class="btn btn-dark btn-lg">
+          <button id="restart-btn" type="button" class="btn restart-btn btn-lg fw-bold shadow">
             Restart Game
           </button>
         </div>
@@ -45,7 +45,7 @@
       <!-- Status / Victory Alert -->
       <div
         id="status-banner"
-        class="alert alert-info d-inline-block py-2 px-4 mb-0"
+        class="alert alert-info d-inline-block py-2 px-4 mb-0 fw-semibold shadow-sm"
         role="alert"
       >
         Select two cards to find a matching pair.
